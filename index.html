@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teddy Day For Jigisha 🧸</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+font-family:Poppins;
+background:linear-gradient(135deg,#ffe6f0,#fff0f5,#fff5cc);
+text-align:center;
+overflow-x:hidden;
+}
+
+/* Floating hearts */
+body::before{
+content:"💖 💕 💗 💞 💓";
+position:fixed;
+font-size:40px;
+opacity:0.15;
+animation:float 20s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(100vh);}
+100%{transform:translateY(-100vh);}
+}
+
+.section{
+padding:50px 20px;
+}
+
+h1,h2{
+font-family:Great Vibes;
+color:#ff4da6;
+}
+
+.teddy{
+width:200px;
+cursor:pointer;
+transition:0.5s;
+}
+
+.hug{
+transform:scale(1.2);
+filter:drop-shadow(0 0 25px pink);
+}
+
+button{
+padding:12px 28px;
+border:none;
+border-radius:25px;
+background:linear-gradient(45deg,#ff4da6,#ff85c1);
+color:white;
+font-size:16px;
+cursor:pointer;
+margin-top:15px;
+}
+
+.storyBox{
+font-size:22px;
+margin-top:20px;
+min-height:60px;
+}
+
+#game{
+display:none;
+height:350px;
+position:relative;
+}
+
+.heart{
+position:absolute;
+font-size:30px;
+cursor:pointer;
+animation:fall 4s linear;
+}
+
+@keyframes fall{
+0%{top:-40px;}
+100%{top:350px;}
+}
+
+.card{
+display:none;
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+background:white;
+padding:25px;
+border-radius:20px;
+width:85%;
+max-width:350px;
+box-shadow:0 0 25px pink;
+animation:pop 0.5s ease;
+}
+
+@keyframes pop{
+from{transform:translate(-50%,-70%) scale(0.5);}
+to{transform:translate(-50%,-50%) scale(1);}
+}
+
+.closeBtn{
+margin-top:15px;
+background:#999;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="section">
+<h1>Happy Teddy Day Jigisha 🧸❤️</h1>
+<p>You make my world softer and happier</p>
+</div>
+
+<div class="section">
+<h2>Our Journey Together 💞</h2>
+<p id="counter"></p>
+</div>
+
+<div class="section">
+<h2>Virtual Teddy Hug 🤗</h2>
+
+<img src="https://cdn-icons-png.flaticon.com/512/3069/3069172.png"
+class="teddy" id="teddy" onclick="hugTeddy()">
+
+<p>Tap teddy to feel my hug ❤️</p>
+</div>
+
+<div class="section">
+<h2>Our Cute Story ✨</h2>
+<div class="storyBox" id="story"></div>
+<button onclick="startStory()">Start Story</button>
+</div>
+
+<div class="section">
+<h2>Love Game 💖</h2>
+<button onclick="startGame()">Start Game</button>
+
+<div id="game">
+<h3 id="score">Hearts: 0</h3>
+</div>
+</div>
+
+<div class="section">
+<h2>Final Surprise 💍</h2>
+<button onclick="showProposal()">Open Surprise</button>
+</div>
+
+<!-- Proposal Popup -->
+<div class="card" id="proposalCard">
+<h2>Special Question ❤️</h2>
+<p>Will you continue this beautiful journey with me forever?</p>
+
+<button onclick="yesAnswer()">Yes 💖</button>
+<button onclick="moveNo(this)">No 🙈</button>
+
+<button class="closeBtn" onclick="closeCard('proposalCard')">Close</button>
+</div>
+
+<!-- Teddy Win Popup -->
+<div class="card" id="winCard">
+<h2>You Won A Teddy 🧸💗</h2>
+
+<img src="https://cdn-icons-png.flaticon.com/512/3069/3069172.png"
+style="width:150px" id="winTeddy">
+
+<p>I love you soo much myy Jigluu 🧸💗🫶</p>
+
+<button class="closeBtn" onclick="closeCard('winCard')">Close</button>
+</div>
+
+<!-- School Surprise Popup -->
+<div class="card" id="schoolGift">
+<h2>One More Surprise 🎁</h2>
+
+<p style="font-size:18px;">
+A surprise gift is waiting for you,<br>
+See you in the school 😋🫶💗
+</p>
+
+<button class="closeBtn" onclick="closeCard('schoolGift')">Close</button>
+</div>
+
+<script>
+
+/* Counter */
+let startDate=new Date("Dec 19, 2025");
+let today=new Date();
+let diff=Math.floor((today-startDate)/(1000*60*60*24));
+
+document.getElementById("counter").innerHTML=
+"We have been together for "+diff+" beautiful days ❤️";
+
+/* Teddy Hug */
+function hugTeddy(){
+let teddy=document.getElementById("teddy");
+teddy.classList.add("hug");
+
+setTimeout(()=>{
+teddy.classList.remove("hug");
+alert("Sending you the warmest hug Jigisha 🤗❤️");
+},1500);
+}
+
+/* Story */
+let storyLines=[
+"We met each other and started talking 🌸",
+"Slowly friendship became comfort 🤗",
+"Comfort turned into care 💖",
+"And care turned into something magical ✨",
+"And this story keeps growing beautifully ❤️"
+];
+
+let sIndex=0;
+
+function startStory(){
+document.getElementById("story").innerHTML="";
+sIndex=0;
+typeStory();
+}
+
+function typeStory(){
+if(sIndex<storyLines.length){
+let line=storyLines[sIndex];
+let i=0;
+
+let interval=setInterval(()=>{
+document.getElementById("story").innerHTML+=line.charAt(i);
+i++;
+
+if(i>=line.length){
+clearInterval(interval);
+document.getElementById("story").innerHTML+="<br><br>";
+sIndex++;
+setTimeout(typeStory,1000);
+}
+},40);
+}
+}
+
+/* Game */
+let score=0;
+let gameLoop;
+
+function startGame(){
+score=0;
+document.getElementById("score").innerHTML="Hearts: 0";
+document.getElementById("game").style.display="block";
+gameLoop=setInterval(createHeart,700);
+}
+
+function createHeart(){
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="💖";
+heart.style.left=Math.random()*90+"vw";
+
+document.getElementById("game").appendChild(heart);
+
+heart.onclick=function(){
+score++;
+document.getElementById("score").innerHTML="Hearts: "+score;
+heart.remove();
+
+if(score>=10){
+clearInterval(gameLoop);
+showWin();
+}
+};
+
+setTimeout(()=>heart.remove(),4000);
+}
+
+/* Teddy Win */
+function showWin(){
+document.getElementById("winCard").style.display="block";
+
+let teddy=document.getElementById("winTeddy");
+teddy.classList.add("hug");
+}
+
+/* Proposal */
+function showProposal(){
+document.getElementById("proposalCard").style.display="block";
+}
+
+/* YES Answer */
+function yesAnswer(){
+document.getElementById("proposalCard").style.display="none";
+
+setTimeout(()=>{
+document.getElementById("schoolGift").style.display="block";
+},500);
+}
+
+/* Move No */
+function moveNo(btn){
+btn.style.position="absolute";
+btn.style.left=Math.random()*80+"%";
+btn.style.top=Math.random()*80+"%";
+}
+
+/* Close Popup */
+function closeCard(id){
+document.getElementById(id).style.display="none";
+}
+
+</script>
+
+</body>
+</html>
